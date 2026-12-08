@@ -74,6 +74,12 @@
   a.mini .ic{width:44px;height:44px;border-radius:12px}a.mini .ic svg{width:22px;height:22px}
   a.mini h2{font-size:18px}
   a.app:nth-child(4){animation-delay:.42s}a.app:nth-child(5){animation-delay:.5s}
+.devtog{display:flex;justify-content:center;margin:46px 0 0}
+  .devtog button{font:inherit;cursor:pointer;background:rgba(255,255,255,.75);border:1px dashed rgba(20,20,30,.25);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .devtog button:hover{border-color:var(--red);color:var(--red)}
+  #dev[hidden]{display:none}
+  a.dev{border-style:dashed}
+  .devtag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff4e5;color:#b54708}
 </style>
 </head>
 <body>
@@ -120,6 +126,23 @@
       <div class="go"><span>forensysrooster.anexxt.com</span><b>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></div></a>
   </nav>
 
+  <div class="devtog"><button type="button" id="devBtn" aria-expanded="false" aria-controls="dev">▸ In development</button></div>
+  <div id="dev" hidden>
+  <div class="sec"><span>In development</span><i></i></div>
+  <nav class="grid more">
+    <a class="app mini dev" href="https://forensys-dispatch.vercel.app" target="_blank" rel="noopener">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+      <h2>CAD 2.0</h2><p>The new ForenSys dispatch: incidents, agents, live GPS and shift remarks.</p>
+      <div class="chips"><span class="devtag">In development</span></div>
+      <div class="go"><span>forensys-dispatch.vercel.app</span><b>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></div></a>
+    <a class="app mini dev" href="https://mdm-admin.anexxt.com" target="_blank" rel="noopener">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h2>Anexxt MDM</h2><p>Manage the iPads: location, restrictions, apps and updates.</p>
+      <div class="chips"><span class="devtag">In development</span></div>
+      <div class="go"><span>mdm-admin.anexxt.com</span><b>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></div></a>
+  </nav>
+  </div>
+
   <footer><b>ForenSys</b> · your eyes on the scene · powered by Anexxt</footer>
 </div>
 <script>
@@ -129,6 +152,8 @@
     document.getElementById('clock').textContent = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   }
   tick(); setInterval(tick, 15000);
+  var devBtn=document.getElementById('devBtn'),devBox=document.getElementById('dev');
+  devBtn.addEventListener('click',function(){var open=devBox.hidden;devBox.hidden=!open;devBtn.setAttribute('aria-expanded',open);devBtn.textContent=(open?'▾ ':'▸ ')+'In development';});
 </script>
 </body>
 </html>
